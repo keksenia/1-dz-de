@@ -44,3 +44,24 @@ erDiagram
 ### Граф зависимостей dbt
 
 ![Граф зависимостей от исходных таблиц до витрин](docs/lineage.png)
+
+## Spark и MinIO
+
+Spark читает ту же базу `shop`, что и загрузчик Greenplum. Запусти стенд практики 7 с бакетом `de-course`. Размести этот репозиторий в папке `study/store_hse` стенда, чтобы в контейнере он был доступен по пути `/home/student/study/store_hse`.
+
+Из корня репозитория запусти PostgreSQL и добавь события. Скрипт можно повторить на уже созданной базе.
+
+```bash
+docker compose up -d --wait postgres
+docker compose exec -T postgres psql -U student -d shop -v ON_ERROR_STOP=1 < init/postgres/02_events.sql
+```
+
+Один раз подключи контейнер PostgreSQL к сети практики. Последняя команда запускает загрузку и проверки за две даты. Spark использует UTC, чтобы время и даты партиций совпадали с исходными значениями в PostgreSQL.
+
+```bash
+docker network connect --alias shop-postgres de-practice-7_default "$(docker compose ps -q postgres)"
+docker exec -e POSTGRES_HOST=shop-postgres ubuntu-vm \
+    bash /home/student/study/store_hse/spark_check/runner.sh
+```
+
+Перед остановкой стенда практики через `docker compose down` отключи от его сети общий PostgreSQL. Выполни из корня репозитория `docker network disconnect de-practice-7_default "$(docker compose ps -q postgres)"`.
