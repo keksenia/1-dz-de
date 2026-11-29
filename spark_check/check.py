@@ -20,7 +20,7 @@ def read(s, n, k=None, a=None, b=None, u=False):
 def jdbc(s, query):
     return (
         s.read.format("jdbc")
-        .option("url", f"jdbc:postgresql://{os.environ.get('POSTGRES_HOST', 'postgres')}:5432/{os.environ['POSTGRES_DB']}")
+        .option("url", f"jdbc:postgresql://postgres:5432/{os.environ['POSTGRES_DB']}")
         .option("user", os.environ["POSTGRES_USER"])
         .option("password", os.environ["POSTGRES_PASSWORD"])
         .option("driver", "org.postgresql.Driver")

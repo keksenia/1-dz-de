@@ -11,6 +11,5 @@ exec spark-submit \
     --conf spark.executor.cores=1 \
     --conf spark.executor.memory=1g \
     --conf spark.driver.memory=1g \
-    --conf spark.executorEnv.TZ=UTC \
     --conf spark.dynamicAllocation.enabled=false \
     "product_categories.py" "$@"

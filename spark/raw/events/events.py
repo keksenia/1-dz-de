@@ -34,7 +34,7 @@ s = (
 s.sparkContext.setLogLevel("WARN")
 
 j = dict(
-    url=f"jdbc:postgresql://{os.environ.get('POSTGRES_HOST', 'postgres')}:5432/{os.environ['POSTGRES_DB']}",
+    url=f"jdbc:postgresql://postgres:5432/{os.environ['POSTGRES_DB']}",
     user=os.environ["POSTGRES_USER"],
     password=os.environ["POSTGRES_PASSWORD"],
     driver="org.postgresql.Driver",
